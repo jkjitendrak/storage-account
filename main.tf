@@ -31,4 +31,4 @@ resource "azurerm_storage_container" "blob" {
   storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
-echo "hello"
+
