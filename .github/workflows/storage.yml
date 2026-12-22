@@ -1,37 +1,26 @@
 name: Storage pipeline
+
 on:
-  pull_request:
-    branches:
-      - main
   push:
     branches:
       - main
-    paths:
-      - 'storage-account/**'
-      - '.github/storage.yml'
+
 permissions:
   contents: read
 
 jobs:
-  build:
+  terraform:
     runs-on: ubuntu-latest
+
     steps:
-      - name: setup terraform
-        uses: hashicorp/setup-terraform@v2
-        with:
-          terraform_wrapper: false
-      - name: checkoput code
-        uses: actions/checkout@v3
-  terraform-init:
-    runs-on: ubuntu-latest
-    steps:
-      - name: setup terraform
-        uses: hashicorp/setup-terraform@v2
-        with:
-          terraform_wrapper: false
-      - name: checkoput code
-        uses: actions/checkout@v3
-      - name: terraform init
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
         run: terraform init
-      - name: terraform validate
+
+      - name: Terraform Validate
         run: terraform validate
